@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock Research Dashboard · How I built it</title>
+  <meta name="description" content="Case study: a $0 personal stock research dashboard with automated scoring and AI research reports written by Claude Code. Personal research, not financial advice.">
+  <meta name="theme-color" content="#f8fafc">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M6 22l6-7 5 4 9-10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Home">
+      <span class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 5l-4 14"/></svg></span>
+      <span class="name">Chris Shim</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../#about">About</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#projects">Projects</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <div style="grid-column:1/-1">
+        <a class="crumb" href="../#projects">← All projects</a>
+        <div class="eyebrow">Case study</div>
+        <h1>Stock Research Dashboard</h1>
+        <p class="lead">A personal dashboard I use to research the stocks I'm curious about. It keeps data fresh on its own, scores every stock automatically and, when I ask, has an AI write a full research report explained in plain English. It costs $0 to run.</p>
+        <div class="btns">
+          <a class="btn primary" href="demo/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9z"/></svg>
+            Try the live demo</a>
+          <a class="btn" href="demo/reports/2026-12-04/AAPL.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            Sample AI report (PDF)</a>
+        </div>
+        <dl class="facts">
+          <div><dt>My role</dt><dd>Idea, full spec, design decisions, testing</dd></div>
+          <div><dt>Built with</dt><dd>Claude Code (AI coding agent)</dd></div>
+          <div><dt>Tech</dt><dd>Python, Flask, JavaScript, SVG charts</dd></div>
+          <div><dt>Running cost</dt><dd>$0: free data, no API keys</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;border-top:0">
+    <div class="wrap">
+      <div class="frame">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <img src="img/watchlist.webp" width="1440" height="900" alt="Watchlist page: performance of five stocks over six months, average quick score, ratings and latest headlines">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow prose">
+      <div class="eyebrow">Why</div>
+      <h2>The problem</h2>
+      <p>When I looked into a stock, I ended up with a dozen open tabs: price charts on one site, news on another, numbers like the P/E ratio somewhere else, and analyst opinions full of jargon. The paid tools that bring it all together cost money and still don't explain <em>why</em>.</p>
+      <p>So I set out to build one place that:</p>
+      <ul>
+        <li>shows everything about my watchlist on one screen, on my laptop and my phone,</li>
+        <li>gives a quick, rules-based score I can check at a glance,</li>
+        <li>produces an in-depth report that explains its reasoning like I'm a beginner, with clear uncertainty,</li>
+        <li>keeps score of its own past calls, so I can see whether it is actually any good,</li>
+        <li>and costs nothing to run.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="narrow">
+        <div class="eyebrow">What it does</div>
+        <h2>A tour of the features</h2>
+      </div>
+
+      <div class="feature">
+        <div class="text">
+          <h3>Every stock on one page</h3>
+          <p>The stock page combines a price chart with what moved it. Numbered dots mark key news events, and "E" marks earnings dates. The chart also shows:</p>
+          <ul>
+            <li>the suggested buy range, target and stop-loss lines,</li>
+            <li>a shaded 1-3 month estimate range,</li>
+            <li>the bull vs. bear case and company health.</li>
+          </ul>
+          <p>When the automated score and the AI analysis disagree, the page flags it so I take a closer look.</p>
+        </div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+          <img src="img/stock.webp" width="1440" height="1180" alt="Apple stock page: price, quick score Strong Buy vs Claude Hold flag, and price chart with news markers and a forecast cone" loading="lazy"></div>
+      </div>
+
+      <div class="feature flip">
+        <div class="text">
+          <h3>AI research reports, written for beginners</h3>
+          <p>On request, Claude follows a written research procedure modeled on the open-source <b>TradingAgents</b> project:</p>
+          <ul>
+            <li>four "analysts" study the trend, the fundamentals, the news and the sentiment,</li>
+            <li>a bull and a bear debate for two rounds, and a "research manager" judges the debate,</li>
+            <li>a "trader" turns that judgment into price levels, and a risk team pushes back,</li>
+            <li>a final rating comes out on a 5-step scale with a confidence score.</li>
+          </ul>
+          <p>The result is a 6-page PDF where every finance term is explained in the same sentence.</p>
+        </div>
+        <div class="pages">
+          <a href="demo/reports/2026-12-04/AAPL.pdf" target="_blank" rel="noopener"><img src="img/report-p1.webp" width="935" height="1210" alt="Report page 1: rating, verdict, top reasons and price history" loading="lazy"></a>
+          <a href="demo/reports/2026-12-04/AAPL.pdf" target="_blank" rel="noopener"><img src="img/report-p2.webp" width="935" height="1210" alt="Report page 2: key news events explained" loading="lazy"></a>
+          <a href="demo/reports/2026-12-04/AAPL.pdf" target="_blank" rel="noopener"><img src="img/report-p3.webp" width="935" height="1210" alt="Report page 3: 1-3 month outlook and trade plan" loading="lazy"></a>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="text">
+          <h3>One click to start an analysis</h3>
+          <p>I tick the stocks I want, copy the generated prompt and paste it into Claude Code. Claude refreshes the data, runs the whole procedure, checks its own report and builds the PDF. The dashboard picks up the new report by itself.</p>
+        </div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+          <img src="img/prompt.webp" width="1440" height="820" alt="Claude prompt page: pick stocks, copy the generated prompt, step-by-step instructions" loading="lazy"></div>
+      </div>
+
+      <div class="feature flip">
+        <div class="text">
+          <h3>It keeps score of itself</h3>
+          <p>The Track record page grades every past call by direction: a Buy is right if the price rose a month later, a Sell if it fell. Each call is also compared with simply owning the S&amp;P 500 (SPY), and with the score you'd get by calling every stock a Buy.</p>
+          <p>While real results build up, a one-year backtest of the score's trend part gives the honest picture: it got the direction right 48% of the time, below the 55% from always saying Buy, and following it would have earned less than just holding the stocks. It is labeled with its limits (trend-only, today's watchlist, survivorship bias) instead of being sold as proof.</p>
+        </div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+          <img src="img/track.webp" width="1440" height="900" alt="Track record page: direction accuracy against an always-Buy baseline, and a backtest compared with holding each stock" loading="lazy"></div>
+      </div>
+
+      <div class="feature">
+        <div class="text">
+          <h3>Works on my phone too</h3>
+          <p>The dashboard runs on my laptop. In phone mode, my phone can open it over home Wi-Fi after typing a PIN, and every page adapts to a small screen.</p>
+          <p>Nothing is exposed to the internet: the live demo on this site is a frozen, read-only copy.</p>
+        </div>
+        <div class="phone-row" style="justify-content:center">
+          <div class="phone-frame"><img src="img/phone.webp" width="390" height="844" alt="Apple stock page on a phone screen" loading="lazy"></div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>~4,000</b><span>lines of Python and JavaScript</span></div>
+        <div class="stat"><b>5</b><span>dashboard pages, all mobile-friendly</span></div>
+        <div class="stat"><b>3</b><span>free data sources (prices, news, filings)</span></div>
+        <div class="stat"><b>$0</b><span>per month: no paid APIs or keys</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="narrow">
+        <div class="eyebrow">How it works</div>
+        <h2>Two engines: one automatic, one AI</h2>
+        <p>The dashboard updates itself all day with free data and simple formulas. The deeper AI analysis runs only when I ask for it, using the Claude subscription I already have instead of a paid API.</p>
+      </div>
+      <div class="flow">
+        <div class="lane">
+          <h3>1 · Automatic <small>runs in the background on my laptop, no AI</small></h3>
+          <div class="chips">
+            <div class="chip"><b>Free data</b>Yahoo Finance prices and company numbers, news RSS feeds, SEC filings</div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="chip"><b>Saved locally</b>Prices every 15 min, news hourly, company numbers every 6 h</div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="chip"><b>Quick score</b>Trend 45% + fundamentals 45% + headline tone 10%</div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="chip out"><b>Dashboard</b>Refreshes itself in the browser</div>
+          </div>
+        </div>
+        <div class="lane">
+          <h3>2 · AI analysis <small>on request, by pasting a prompt into Claude Code</small></h3>
+          <div class="chips">
+            <div class="chip ai"><b>4 analysts</b>Trend, fundamentals, news, sentiment</div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="chip ai"><b>Bull vs. bear</b>Two-round debate, then a judge</div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="chip ai"><b>Trader + risk team</b>Buy range, target, stop-loss, risks</div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="chip ai"><b>Final rating</b>5-step scale plus a confidence score</div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="chip out"><b>Report file + PDF</b>Checked, then shown in the dashboard</div>
+          </div>
+        </div>
+      </div>
+      <div class="narrow" style="margin-top:28px">
+        <p class="small muted">The AI never connects to the dashboard directly. It reads the saved data and writes a report file into a folder. The dashboard checks that folder every 30 seconds and shows new reports when they appear.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="narrow">
+        <div class="eyebrow">Trust</div>
+        <h2>Keeping the AI honest</h2>
+        <p>An AI that sounds confident isn't the same as one that's right. These guardrails are built into the project:</p>
+      </div>
+      <ul class="checks">
+        <li><b>Never invent events</b>News found on the web must come from reputable sources. Anything unconfirmed is left out.</li>
+        <li><b>Every report is validated</b>A checker rejects reports with missing parts or illogical prices (for example, a stop-loss above the buy range) until they're fixed.</li>
+        <li><b>Two opinions, side by side</b>A simple formula score sits next to the AI rating, and disagreements are flagged instead of hidden.</li>
+        <li><b>Track record</b>Every call is graded against what the price actually did, so accuracy is measured, not assumed.</li>
+        <li><b>Uncertainty is stated</b>Ratings come with confidence levels, and outlooks are called estimates, not predictions.</li>
+        <li><b>No advice, no trading</b>It never buys or sells anything. Everything is labeled "Personal research, not financial advice."</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <div class="eyebrow">Decisions</div>
+      <h2>Choices and trade-offs</h2>
+      <table class="table">
+        <tr><th>$0 instead of paid APIs</th><td>The AI analysis runs through my existing Claude subscription in Claude Code instead of a pay-per-use API key. The trade-off: reports are on demand, not fully automatic.</td></tr>
+        <tr><th>Runs on my laptop</th><td>My data and watchlist stay private and there's nothing to host or pay for. The public demo is a separate, frozen copy with personal details removed automatically.</td></tr>
+        <tr><th>Hand-built charts</th><td>No chart libraries and no internet dependency, so the dashboard works offline and loads fast.</td></tr>
+        <tr><th>Written for beginners</th><td>Reports aim for an 8th-grade reading level and include a glossary. That makes them longer to write, but anyone can follow them.</td></tr>
+        <tr><th>Copy the structure, not the code</th><td>The research workflow is modeled on TradingAgents, but rewritten as a plain-English procedure, because the original needs paid API keys.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow prose">
+      <div class="eyebrow">Honest limits</div>
+      <h2>What it can't do (yet)</h2>
+      <ul>
+        <li>Free price data can be delayed by about 15 minutes, and free sources sometimes go down. When that happens, the dashboard keeps the last saved data and says so.</li>
+        <li>The automatic "headline tone" score is simple keyword counting, so it's rough. The AI report reads the actual news.</li>
+        <li>The track record only started recently, so it needs months of calls before the hit rates mean much.</li>
+      </ul>
+
+      <div class="eyebrow" style="margin-top:48px">Reflection</div>
+      <h2>What I learned</h2>
+      <p><span class="todo">Draft: read these and rewrite them in your own words before publishing.</span></p>
+      <ul>
+        <li><b>A clear spec does most of the work.</b> Writing down exactly what each page shows, and what the AI must never do, made the build go smoothly.</li>
+        <li><b>Rules beat reminders.</b> Turning expectations into checks (a report validator, a privacy scan, a "disagree" flag) worked better than hoping the AI would remember.</li>
+        <li><b>Test like a user.</b> Many fixes came from looking at real screenshots on a laptop and a phone: overlapping labels, cramped warnings, a 9-page PDF that had to shrink to 6.</li>
+        <li><b>Being honest about uncertainty is a feature.</b> Confidence levels and a track record make the tool more useful than a single confident answer.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap narrow">
+      <h2>See it for yourself</h2>
+      <p class="lead" style="margin:0 auto">The demo is a frozen snapshot of my real dashboard. Click any stock, open the PDF report and explore the track record.</p>
+      <div class="btns">
+        <a class="btn primary" href="demo/">Open the live demo</a>
+        <a class="btn" href="../#projects">Back to all projects</a>
+      </div>
+      <p class="disclaimer" style="text-align:left">Personal research, not financial advice. Ratings are research opinions with stated uncertainty. Market data comes from free sources and may be delayed or incomplete.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Chris Shim</span>
+    <span>Built with Claude Code · no trackers, no cookies</span>
+  </div>
+</footer>
+</body>
+</html>
