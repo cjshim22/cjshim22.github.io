@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chris Shim</title>
-  <meta name="description" content="Chris Shim: product and marketing, behavioral economics, and tools I build with AI.">
+  <meta name="description" content="Chris Shim: product and marketing, Meta advertising, and software projects built with AI.">
   <meta name="theme-color" content="#f8fafc">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M9 11l-4 5 4 5M23 11l4 5-4 5M18 8l-4 16' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="site-header">
@@ -20,6 +20,7 @@
     <nav aria-label="Main" id="tabs">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
       <a href="#projects">Projects</a>
     </nav>
   </div>
@@ -31,7 +32,7 @@
     <div class="wrap intro-grid">
       <div>
         <h1>Hi, I'm Chris.</h1>
-        <p class="lead">I work in product and marketing, with a background in behavioral economics. I also build useful tools with AI, <span class="accent">and then I actually use them.</span></p>
+        <p class="lead">I work in product and marketing, focused on Meta advertising and campaign analysis. <span class="accent">Outside of work, I build software projects with AI.</span></p>
         <div class="btns">
           <a class="btn primary" href="#projects">See my projects
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
@@ -57,11 +58,11 @@
         <h2>About me</h2>
         <p>I am a recent graduate of the University of Pennsylvania, where I earned a Bachelor of Arts in Philosophy, Political Science, and Economics with a concentration in Choice and Behavior and a minor in Design.</p>
         <p>I currently work as a Product and Marketing Associate at Hiossen, a dental implant manufacturer, where my focus is Meta advertising. I analyze campaign performance to find which ads bring in leads most efficiently, and I turn those findings into recommendations on where our budget should go. My goal is to keep growing the number of leads we bring in while spending our budget wisely.</p>
-        <p>My background in behavioral economics shapes how I approach this work. Every cost-per-lead figure reflects a decision someone made about whether an ad was worth their attention, and understanding that decision is what makes the numbers useful. I am bilingual in English and Korean.</p>
+        <p>To me, every cost-per-lead figure reflects a decision someone made about whether an ad was worth their attention, and understanding that decision is what makes the numbers useful. I am bilingual in English and Korean.</p>
       </div>
       <div class="ai-panel">
         <h3>How I work with AI</h3>
-        <p class="small muted">Outside of work, I use AI to build practical tools I actually use. My approach:</p>
+        <p class="small muted">How I approach building projects with AI:</p>
         <ol class="steps">
           <li><b>Start with a clear spec</b>What it should do, who it's for, what each page shows, and what "done" looks like.</li>
           <li><b>Set hard rules up front</b>For example: no paid services, nothing personal leaves my computer, and no financial advice.</li>
@@ -76,25 +77,38 @@
   <section id="experience">
     <div class="wrap">
       <div class="eyebrow">Experience</div>
-      <h2>Where I've worked and studied</h2>
-      <ol class="timeline">
-        <li>
-          <span class="dot now" aria-hidden="true"></span>
-          <div class="when">Now</div>
-          <h3>Product and Marketing Associate · Hiossen</h3>
-          <p class="muted small">Dental implant manufacturer</p>
-          <p>My focus is Meta advertising. I analyze campaign performance to find which ads bring in leads most efficiently, and I turn those findings into recommendations on where our budget should go, with the goal of growing leads while spending the budget wisely.</p>
-          <ul class="tags"><li>Meta Ads</li><li>Campaign analysis</li><li>Lead generation</li><li>Budget allocation</li></ul>
+      <h2>Where I've worked</h2>
+      <ul class="roles">
+        <li class="role">
+          <span class="logo"><img src="img/hiossen.png" width="192" height="192" alt="Hiossen logo"></span>
+          <div>
+            <h3>Product and Marketing Associate</h3>
+            <p class="org">Hiossen · Dental implant manufacturer</p>
+            <p class="when">Present</p>
+            <p>My focus is Meta advertising. I analyze campaign performance to find which ads bring in leads most efficiently, and I turn those findings into recommendations on where our budget should go, with the goal of growing leads while spending the budget wisely.</p>
+            <ul class="tags"><li>Meta Ads</li><li>Campaign analysis</li><li>Lead generation</li><li>Budget allocation</li></ul>
+          </div>
         </li>
-        <li>
-          <span class="dot" aria-hidden="true"></span>
-          <div class="when">Education</div>
-          <h3>University of Pennsylvania</h3>
-          <p class="muted small">B.A. in Philosophy, Political Science, and Economics</p>
-          <p>Concentration in Choice and Behavior (behavioral economics) and a minor in Design.</p>
-          <ul class="tags"><li>Behavioral economics</li><li>Decision-making</li><li>Design</li></ul>
+      </ul>
+    </div>
+  </section>
+
+  <!-- education -->
+  <section id="education">
+    <div class="wrap">
+      <div class="eyebrow">Education</div>
+      <h2>Where I've studied</h2>
+      <ul class="roles">
+        <li class="role">
+          <span class="logo"><img class="pad" src="img/penn.svg" width="64" height="64" alt="University of Pennsylvania shield"></span>
+          <div>
+            <h3>University of Pennsylvania</h3>
+            <p class="org">Bachelor of Arts, Philosophy, Political Science and Economics</p>
+            <p class="when">2022 – 2026</p>
+            <p>Concentration in Choice and Behavior and a minor in Design.</p>
+          </div>
         </li>
-      </ol>
+      </ul>
     </div>
   </section>
 
@@ -129,12 +143,6 @@
             <ul class="tags"><li>JavaScript</li><li>Leaflet map</li><li>Student survey</li><li>Google Sheets</li></ul>
           </span>
         </a>
-        <div class="card soon">
-          <div>
-            <h3>Next project</h3>
-            <p class="muted">Coming soon. I'm always building something.</p>
-          </div>
-        </div>
       </div>
     </div>
   </section>
