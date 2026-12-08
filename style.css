@@ -83,7 +83,10 @@ section + section { border-top: 1px solid var(--line); }
 .facts-card dt { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
 .facts-card dd { margin: 3px 0 0; color: var(--ink); font-weight: 600; font-size: 16.5px; line-height: 1.4; }
 
-/* about: AI approach panel */
+/* about: one column of text, kept to a comfortable reading width */
+.about-text { max-width: 760px; }
+
+/* about: AI approach panel (no longer used on the home page) */
 .ai-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 28px 14px; align-self: start; }
 .ai-panel h3 { margin-bottom: 6px; }
 
