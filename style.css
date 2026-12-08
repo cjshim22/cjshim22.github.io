@@ -78,6 +78,8 @@ section + section { border-top: 1px solid var(--line); }
 .facts-card { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px 26px; }
 .facts-card div { padding: 16px 0; }
 .facts-card div + div { border-top: 1px solid var(--line); }
+.facts-card .headshot { padding: 22px 0 18px; }
+.facts-card .headshot img { display: block; width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--line), var(--shadow); }
 .facts-card dt { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
 .facts-card dd { margin: 3px 0 0; color: var(--ink); font-weight: 600; font-size: 16.5px; line-height: 1.4; }
 
