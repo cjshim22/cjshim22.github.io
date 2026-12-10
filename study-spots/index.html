@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Spots@Penn · Case study</title>
+  <meta name="description" content="Case study: how a design class project built on a student survey became a web app that helps Penn students find a place to study.">
+  <meta name="theme-color" content="#f8fafc">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M16 6c-4 0-7 3-7 7 0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z' stroke='white' stroke-width='2.6' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css?v=4">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Home">
+      <span class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 5l-4 14"/></svg></span>
+      <span class="name">Chris Shim</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../#about">About</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#projects">Projects</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:40px">
+    <div class="wrap">
+      <div style="grid-column:1/-1">
+        <a class="crumb" href="../#projects">← All projects</a>
+        <div class="eyebrow">Case study</div>
+        <h1>Study Spots@Penn</h1>
+        <p class="lead">A guide that helps Penn students find a place to study that fits how they work. It started as my final project for a design class, built on a survey of where students like to study and why. I then rebuilt it as a full web app with rankings, filters, live opening hours and a campus map.</p>
+        <div class="btns">
+          <a class="btn primary" href="https://cjshim22.github.io/penn-study-spots/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9z"/></svg>
+            Open the live site</a>
+        </div>
+        <dl class="facts">
+          <div><dt>My role</dt><dd>Survey, data, design, build, testing</dd></div>
+          <div><dt>Started as</dt><dd>DSGN 0020 final project at Penn</dd></div>
+          <div><dt>Research</dt><dd>Student survey, November 2025</dd></div>
+          <div><dt>Tech</dt><dd>JavaScript, Leaflet map, Google Sheets</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;border-top:0">
+    <div class="wrap">
+      <div class="frame">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <img src="../img/penn-study-spots.webp" width="1157" height="950" alt="Study Spots@Penn home page: search, quick filters and featured lists of study spots">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow prose">
+      <div class="eyebrow">Why</div>
+      <h2>The problem</h2>
+      <p>Every Penn student has a favorite place to study, but that knowledge mostly spreads by word of mouth. A new student doesn't know which library is silent, which one is good for a group project, where the outlets are, or what is still open late at night.</p>
+      <p>For my design class final project, I wanted to make something personal and directly useful to Penn students: a map of where students actually like to study, and <em>why</em>, based on what they told me.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="narrow">
+        <div class="eyebrow">Version 1</div>
+        <h2>The class project</h2>
+        <p>The first version was built in four steps with free tools:</p>
+      </div>
+
+      <div class="feature">
+        <div class="text">
+          <h3>1 · Ask students</h3>
+          <p>I made a survey in Google Forms. It asked for each student's favorite and second-favorite place to study, a 1 to 5 star rating for each one, and why they liked it. I paid close attention to things like noise level and whether a spot works for group study.</p>
+          <p>The answer choices were four popular spots (Huntsman, Van Pelt, Steinberg-Dietrich and Fisher Fine Arts), plus an "Other" box so students could name anywhere else.</p>
+        </div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+          <img src="img/v1-survey.webp" width="843" height="1072" alt="The Favorite Study Spots survey in Google Forms, with Huntsman, VP Library, Steinberg-Dietrich Hall, Fisher Library and Other as answer choices" loading="lazy"></div>
+      </div>
+
+      <div class="feature flip">
+        <div class="text">
+          <h3>2 · Map the answers</h3>
+          <p>I turned the responses into an interactive campus map in Google My Maps. Each building marker shows the average student rating, the top reasons people like it, and short comments about the atmosphere.</p>
+          <h3 style="margin-top:22px">3 · Show the room</h3>
+          <p>To give a real sense of each space, I made short panning views of study rooms with ChatGPT and attached them to photos with the Artivive augmented reality (AR) app. When you scan the photo with your phone, the room moves as if you were looking around it.</p>
+          <h3 style="margin-top:22px">4 · Put it online</h3>
+          <p>I published it as a Google Sites page that explains the purpose, how to use the map, and links a form so students can add their own reviews.</p>
+        </div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+          <img src="img/v1-site.webp" width="1009" height="1233" alt="Version 1 on Google Sites: purpose, how to use, and the Google My Maps campus map with study spot markers" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="narrow">
+        <div class="eyebrow">Problems</div>
+        <h2>What went wrong, and how I fixed it</h2>
+      </div>
+      <ul class="checks">
+        <li><b>Joke ratings</b>A few friends thought it would be funny to rate every spot 1 star, which dragged the averages down. I removed those answers by hand so the scores reflect real opinions.</li>
+        <li><b>"Home" was everywhere</b>I added "Other" so the map would cover more than the popular spots, but many people wrote "home", and everyone's home is somewhere different. I made one off-campus marker with a house icon to stand for all of them.</li>
+        <li><b>Choppy room previews</b>The first room animations were slow and jumpy. I kept asking for smoother, better-paced versions, going from 5 frames to 20, until the pan felt natural.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="narrow">
+        <div class="eyebrow">Version 2</div>
+        <h2>From class project to a real app</h2>
+        <p>At the end of the class, my list of next steps was: cover all study spaces on campus, show reviews and stars together with each spot's picture, and improve the survey so people have more choices. Version 2 is a web app that does those things:</p>
+      </div>
+      <ul class="checks">
+        <li><b>More of campus</b>22 spots, from the big libraries to cafés, college houses and College Green. Spots nobody has rated yet are marked "New" instead of getting a made-up score.</li>
+        <li><b>Rankings from real ratings</b>Each score is out of 10: the average 1 to 5 star survey rating, doubled. A short review form lets students keep rating spots after the original survey.</li>
+        <li><b>Filters for how you study</b>Quiet, good for groups, outlets, food nearby and "open now", based on each spot's typical hours.</li>
+        <li><b>Photos and a map</b>Each spot's photo, rating and details sit together in one place, plus a campus map with building names.</li>
+        <li><b>"Pick a spot for me"</b>A short quiz (alone or with a group, how quiet, outlets, food) suggests the three best matches, favoring spots that are open right now.</li>
+        <li><b>Easy to grow</b>Students can suggest a missing spot, and a "What's new" page lists every change.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <div class="eyebrow">Decisions</div>
+      <h2>Choices and trade-offs</h2>
+      <table class="table">
+        <tr><th>Survey first</th><td>Every ranking comes from what students said, not from my own opinion. The trade-off: the first survey had a small number of answers (11 students), so scores are a starting point that new reviews improve.</td></tr>
+        <tr><th>Honest gaps</th><td>Unrated spots say "New" and show no score, instead of filling in a guess.</td></tr>
+        <tr><th>Free photos only</th><td>Building photos are freely licensed images from Wikimedia Commons, each credited to its photographer. Spots without a free photo keep an icon until someone takes one.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow prose">
+      <div class="eyebrow">Next</div>
+      <h2>What I'd still like to add</h2>
+      <ul>
+        <li>Bring back the AR room previews from version 1, so students can see a room before they walk over.</li>
+        <li>Keep growing the number of reviews, so each spot's score rests on more opinions.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap narrow">
+      <h2>Try it yourself</h2>
+      <p class="lead" style="margin:0 auto">Find a quiet spot, filter for group study, or let it pick a spot for you.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://cjshim22.github.io/penn-study-spots/" target="_blank" rel="noopener">Open the live site</a>
+        <a class="btn" href="../#projects">Back to all projects</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Chris Shim</span>
+    <span>No trackers, no cookies</span>
+  </div>
+</footer>
+</body>
+</html>
