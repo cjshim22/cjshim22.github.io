@@ -94,7 +94,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
   <h2>How it works</h2>
   <div class="grid g4">
     <div class="card"><div class="num">1</div><h3>Collect</h3><p>Download every earnings press release from SEC EDGAR, with the exact time it was filed.</p></div>
-    <div class="card"><div class="num">2</div><h3>Read</h3><p>Claude pulls out what was promised (revenue range, tone) and what was reported, as structured data.</p></div>
+    <div class="card"><div class="num">2</div><h3>Read</h3><p>Claude pulls out what was promised (revenue range, tone) and what was reported, as structured data. I checked 30 randomly picked reports by hand against the filings: 56 of 57 checked numbers matched (98%).</p></div>
     <div class="card"><div class="num">3</div><h3>Score</h3><p>Match each promise to the later report for the same quarter: beat, met or missed.</p></div>
     <div class="card"><div class="num">4</div><h3>Measure</h3><p>Compare each stock with chip stocks overall, from the last close and from the first tradeable price.</p></div>
   </div>
@@ -116,7 +116,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-  <div class="disc"><b>Limits.</b> One sector, 25 companies, about two years during an unusual period for chip stocks. Results describe this sample only. Research tool, not investment advice.</div>
+  <div class="disc"><b>Limits.</b> One sector, 25 companies, about two years during an unusual period for chip stocks. Results describe this sample only. The numbers were read from filings by AI: a hand check of 30 random reports found 1 error in 57 checked values (one company's next-quarter revenue range), so a few results may rest on a misread number. Research tool, not investment advice.</div>
 </div></section>
 
 <footer><div class="wrap">Promised vs. Delivered · An Earnings Guidance Research Tool · Data: SEC EDGAR and daily prices.</div></footer>
