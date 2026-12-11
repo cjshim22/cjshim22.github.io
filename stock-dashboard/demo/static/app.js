@@ -235,9 +235,9 @@ async function pageStock(tk) {
           <div class="level target" style="border-color:#d97706"><div class="k">Avoid above</div><div class="v num">${money(lv.avoid_above)}</div><div class="d">Only worth a fresh look above this${vsPrice(lv.avoid_above)}</div></div>
           <div class="level entry"><div class="k">No upside target</div><div class="v num">–</div><div class="d">Sell ratings don't get a profit target</div></div>`
     : `
-          <div class="level entry"><div class="k">${lvRating === "Hold" ? "Would become interesting" : "Entry range"}</div><div class="v num">${money(lv.entry_low)}–${money(lv.entry_high)}</div><div class="d">${lvRating === "Hold" ? "A lower price zone worth a look" : "A good price to buy around"}</div></div>
-          <div class="level target"><div class="k">Target</div><div class="v num">${money(lv.target)}</div><div class="d">Where we'd take profits${vsPrice(lv.target)}</div></div>
-          <div class="level stop"><div class="k">Stop-loss</div><div class="v num">${money(lv.stop_loss)}</div><div class="d">The exit door if wrong${vsPrice(lv.stop_loss)}</div></div>`;
+          <div class="level entry"><div class="k">${lvRating === "Hold" ? "Would become interesting" : "Entry range"}</div><div class="v num">${money(lv.entry_low)}–${money(lv.entry_high)}</div><div class="d">${lvRating === "Hold" ? "Lower price zone" : "A good price to buy around"}</div></div>
+          <div class="level target"><div class="k">Target</div><div class="v num">${money(lv.target)}</div><div class="d">Upside level${vsPrice(lv.target)}</div></div>
+          <div class="level stop"><div class="k">Stop-loss</div><div class="v num">${money(lv.stop_loss)}</div><div class="d">Downside level${vsPrice(lv.stop_loss)}</div></div>`;
   const reasons = isSellLv
     ? [["Downside", lv.downside_reason], ["Avoid above", lv.avoid_above_reason], ["Entry", lv.entry_reason]]
     : [["Entry", lv.entry_reason], ["Target", lv.target_reason], ["Stop", lv.stop_reason]];
@@ -284,7 +284,7 @@ async function pageStock(tk) {
 
     <div class="cols-2">
       <div class="card">
-        <div class="card-head"><h2>Buy / sell plan</h2><span class="muted small">${esc(lvSource)}</span></div>
+        <div class="card-head"><h2>Price levels to watch</h2><span class="muted small">${esc(lvSource)}</span></div>
         <div class="levels">${levelCards}
         </div>
         ${rep ? `<div class="small" style="margin-top:12px">${reasons.filter(([, t]) => t).map(([k, t]) => `<p style="margin:4px 0"><b>${k}:</b> ${esc(t)}</p>`).join("")}
