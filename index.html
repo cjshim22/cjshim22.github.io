@@ -177,6 +177,35 @@
     window.addEventListener("resize", update);
     update();
   })();
+
+  // email buttons: email links only work when the visitor has an email app set up,
+  // so also copy the address and say so
+  (function () {
+    var note;
+    function show(text) {
+      if (!note) {
+        note = document.createElement("div");
+        note.setAttribute("role", "status");
+        note.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center;transition:opacity .3s";
+        document.body.appendChild(note);
+      }
+      note.textContent = text;
+      note.style.opacity = "1";
+      clearTimeout(note.t);
+      note.t = setTimeout(function () { note.style.opacity = "0"; }, 3500);
+    }
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+      a.addEventListener("click", function () {
+        var addr = a.getAttribute("href").slice(7);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addr).then(function () { show("Email copied: " + addr); },
+                                                   function () { show("Email: " + addr); });
+        } else {
+          show("Email: " + addr);
+        }
+      });
+    });
+  })();
 </script>
 </body>
 </html>
