@@ -168,7 +168,8 @@ pages.forEach((p, i) => {
   const ttl = p.dataset.title.replace(/^\d+\.\s*/, '');
   p.insertAdjacentHTML('afterbegin', '<h2 class="ptitle">' + esc(ttl) + '</h2><div class="disc">' + esc(DISC) + '</div>');
   const b = document.createElement('button');
-  b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + ICONS[i % ICONS.length] + '"/></svg><span>' + esc(ttl) + '</span>';
+  b.setAttribute('aria-label', ttl);
+  b.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + ICONS[i % ICONS.length] + '"/></svg><span>' + esc(ttl) + '</span>';
   b.onclick = () => { pages.forEach(x => x.classList.remove('on')); nav.querySelectorAll('button').forEach(x => { x.classList.remove('on'); x.removeAttribute('aria-current'); });
     p.classList.add('on'); b.classList.add('on'); b.setAttribute('aria-current', 'page'); window.dispatchEvent(new Event('resize')); };
   nav.appendChild(b); if (i === 0) { p.classList.add('on'); b.classList.add('on'); b.setAttribute('aria-current', 'page'); }
@@ -203,9 +204,14 @@ const donut = (id) => Plotly.newPlot(id, [{type:'pie', hole:.68, sort:false, lab
 donut('donut1'); donut('donut2');
 document.getElementById('headTbl').innerHTML = table(D.headline, [['question','Question'],['result','What we measured'],['display','Result [likely range]'],['n','Cases (n)']], r => r.interval_excludes_zero ? 'clear' : '');
 const hb = D.headline.filter(h => !(h.question === 'P3' && h.result.startsWith('Share'))).reverse();
-Plotly.newPlot('headChart', [{type:'scatter', mode:'markers', x:hb.map(h=>h.estimate), y:hb.map(h=>(h.result.includes('day-20') ? 'Beat vs. met, 20 days<br><i>same company: -1.5%</i>' : h.result.includes('tradeable day-1') ? 'Raised forecast, from the open, day 1' : h.result.includes('total day-1') ? 'Raised forecast, from last close, day 1' : 'Drift after the open, 20 days')),
-  error_x:{type:'data', symmetric:false, array:hb.map(h=>h.ci95_hi-h.estimate), arrayminus:hb.map(h=>h.estimate-h.ci95_lo), color:'#2F5BEA'},
-  marker:{size:10, color:hb.map(h=>h.interval_excludes_zero ? '#14A38B' : '#A3A9B4')}, hovertext:hb.map(h=>h.display), hoverinfo:'text'}],
+const hr = hb.map(h => ({lab: h.result.includes('day-20') ? 'Beat vs. met, 20 days (all companies)' : h.result.includes('tradeable day-1') ? 'Raised forecast, from the open, day 1' : h.result.includes('total day-1') ? 'Raised forecast, from last close, day 1' : 'Drift after the open, 20 days',
+  est: h.estimate, lo: h.ci95_lo, hi: h.ci95_hi, clear: h.interval_excludes_zero, tip: h.display + ', n = ' + h.n}));
+const wc = D.checks.find(c => c.metric === 'Tradeable day 20 vs SMH' && c.version.startsWith('each company'));
+const p1 = hr.findIndex(r => r.lab.startsWith('Beat vs. met'));
+if (wc && p1 >= 0) hr.splice(p1, 0, {lab: 'Beat vs. met, 20 days<br>same company only (exploratory)', est: wc.difference, lo: wc.ci95_lo, hi: wc.ci95_hi, clear: wc.interval_excludes_zero, tip: wc.display + ', n = ' + wc.n_beat + ' vs ' + wc.n_met_or_missed});
+Plotly.newPlot('headChart', [{type:'scatter', mode:'markers', x:hr.map(r=>r.est), y:hr.map(r=>r.lab),
+  error_x:{type:'data', symmetric:false, array:hr.map(r=>r.hi-r.est), arrayminus:hr.map(r=>r.est-r.lo), color:'#2F5BEA'},
+  marker:{size:10, color:hr.map(r=>r.clear ? '#14A38B' : '#A3A9B4')}, hovertext:hr.map(r=>r.tip), hoverinfo:'text'}],
   LAY({margin:{l:10,r:10,t:10,b:40}, xaxis:{tickformat:'+.0%', zeroline:true, zerolinecolor:'#888'}, yaxis:{automargin:true}}), CFG);
 document.getElementById('chkTbl').innerHTML = table(D.checks, [['metric','Measure'],['version','Version'],['companies','Companies'],['n_beat','n beat'],['n_met_or_missed','n met/missed'],['display','Beat minus met [likely range]']], r => r.interval_excludes_zero ? 'clear' : '');
 // page 2
@@ -318,13 +324,24 @@ function drawDeep() {
 }
 dsel.onchange = drawDeep; drawDeep();
 // page 5
-const L = D.lead, T = D.timeline;
+const ROLE = {'CEO':'CEO', 'CFO':'CFO', 'COO':'COO', 'PRESIDENT':'president', 'CEO+PRESIDENT':'CEO and president', 'COO+PRESIDENT':'COO and president'};
+const ACT = {'departure':'departure', 'appointment':'appointment', 'role_change':'role change'};
+const WORD = {'permanent':'permanent', 'interim':'interim', 'internal':'internal hire', 'external':'external hire', 'not_applicable':'', 'planned':'planned', 'sudden':'after a sudden departure', 'unclear':'timing unclear'};
+const TIER = {'primary':'top leader (CEO/CFO)', 'secondary':'other leader (COO/president)'};
+const plainChange = s => String(s || '').split('; ').map(part => {
+  const m = part.match(/^(.+?): (\S+) (\S+) \((.*)\)$/); if (!m) return part;
+  let act = ACT[m[3]] || m[3].replace(/_/g, ' ');
+  const words = m[4].split(', ').filter(w => !(w === 'sudden' && m[3] === 'departure' && (act = 'sudden departure'))).map(w => w in WORD ? WORD[w] : w.replace(/_/g, ' ')).filter(Boolean);
+  return m[1] + ': ' + (ROLE[m[2]] || m[2].toLowerCase().replace('+', ' and ')) + ', ' + act + (words.length ? ' (' + words.join(', ') + ')' : '');
+}).join('; ');
+const L = D.lead.map(r => Object.assign({}, r, {summary: plainChange(r.summary), tierText: TIER[r.tier] || r.tier}));
+const T = D.timeline.map(r => r.kind.startsWith('leadership') ? Object.assign({}, r, {kind: 'leadership change, ' + (TIER[(r.kind.match(/\((\w+)\)/) || [])[1]] || ''), detail: plainChange(r.detail)}) : r);
 const lco = document.getElementById('lCo');
 lco.innerHTML = '<option value="">all</option>' + uniq(L.map(r=>r.ticker)).sort().map(t => '<option>' + t + '</option>').join('');
 function drawLead() {
   const tier = document.getElementById('lTier').value, co = lco.value;
   const rows = L.filter(r => (!tier || r.tier===tier) && (!co || r.ticker===co));
-  document.getElementById('lTbl').innerHTML = table(rows, [['ticker','Company'],['filing_date','Filed'],['tier','Tier'],['summary','Change'],['announce_total_d0_SMH','Day 0', v=>pct(v)],['announce_total_d1_SMH','Day 1', v=>pct(v)]], r => r.announce_confounded_by_earnings ? 'expl' : '');
+  document.getElementById('lTbl').innerHTML = table(rows, [['ticker','Company'],['filing_date','Filed'],['tierText','Role'],['summary','Change'],['announce_total_d0_SMH','Day 0', v=>pct(v)],['announce_total_d1_SMH','Day 1', v=>pct(v)]], r => r.announce_confounded_by_earnings ? 'expl' : '');
   const k = ['beat','met','missed'];
   Plotly.react('lBA', k.map(o => ({type:'bar', name:o, x:['Before','After'], y:[rows.reduce((a,r)=>a+r['before_'+o],0), rows.reduce((a,r)=>a+r['after_'+o],0)], marker:{color:{beat:'#14A38B',met:'#A3A9B4',missed:'#F08A3C'}[o]}})),
     LAY({barmode:'stack', margin:{l:40,r:10,t:10,b:40}, legend:{orientation:'h'}}), CFG);
