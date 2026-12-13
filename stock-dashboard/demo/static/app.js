@@ -34,16 +34,43 @@ function demoPath(url) {
   if (p === "prompt") return null;
   return `api/${p}.json`;
 }
+// The demo has no local setup, so its prompt is stand-alone: it works in any Claude chat with web search on.
 function demoPrompt(url) {
   const tks = (new URLSearchParams(url.split("?")[1] || "").get("tickers") || "").split(",").filter(Boolean);
-  const d = DEMO.date, many = tks.length > 1;
-  return { ages_hours: {}, prompt:
-    `Run a full stock analysis for: ${tks.join(", ")}.\n` +
-    `Follow the "Full analysis procedure" in CLAUDE.md exactly, using the saved data files in data/. ` +
-    `First refresh any of these tickers whose data is more than 1 day old ` +
-    `(.venv\\Scripts\\python.exe refresh_data.py --if-older 24 ${tks.join(" ")}). ` +
-    `Save each report as reports/${d}/<TICKER>.json, build its PDF with build_pdf.py, ` +
-    `and check the PDF opens.${many ? " Also build the one-page SUMMARY PDF." : ""} Today is ${d}.` };
+  const many = tks.length > 1;
+  return { ages_hours: {}, prompt: [
+`You are a careful stock research assistant. Write a beginner-friendly research report on: ${tks.join(", ")}.`,
+`Use web search to get current facts. Today's date is the date of this chat; say which date your prices are from.`,
+``,
+`GROUND RULES`,
+`- This is personal research, not financial advice. Never tell me to buy or sell; use neutral research language ("the analysis sees more value near $X"), never "you should buy".`,
+`- Never invent a number, event or date. Every news item and key number needs a source link from a reputable source (company investor relations, SEC filings, Reuters, Bloomberg, CNBC, WSJ, AP). If you can't confirm something, leave it out. Call analyst or data-firm figures "estimates".`,
+`- Write at about an 8th-grade reading level, in short sentences. Explain every finance term in the same sentence the first time you use it (e.g. "P/E ratio, which is how many dollars investors pay for each $1 of yearly profit").`,
+`- Explain why, not just what. Be honest about uncertainty.`,
+``,
+`STEPS (do them in order${many ? ", for each stock" : ""})`,
+`1. Facts: current price; 1-, 3-, 6- and 12-month returns; 50- and 200-day moving averages; RSI; 52-week high/low; the typical daily move; revenue, profit and EPS growth; margins; free cash flow; P/E, forward P/E and PEG vs. the company's own multi-year average (say how many years); P/E vs. the S&P 500 and vs. 2-4 named peers (with source and date); share buybacks; net cash (cash + marketable securities - total debt); analyst price targets; the next earnings date.`,
+`2. Four analysts. Write a short summary plus a signal (bullish / bearish / neutral) for each:`,
+`   - Trend: price vs. its averages, momentum, support and resistance levels.`,
+`   - Fundamentals: growth, profits, cash, valuation vs. its own history and vs. growth.`,
+`   - News: company events and wider economy (rates, tariffs, sector moves) that matter for the next 1-3 months. Find the reason behind the 3-6 biggest daily moves of the last 6 months.`,
+`   - Sentiment: tone of recent news, analyst rating trend, short interest. Treat insider selling as weak evidence unless it is unusual, since most of it is pre-scheduled.`,
+`3. Bull vs. bear debate: two rounds (bull opens, bear rebuts, bull counters, bear closes). Then, as a neutral judge, say which side is more convincing and why. Keep the best 3-5 points per side.`,
+`4. Rating on a 5-step scale: Strong Buy / Buy / Hold / Sell / Strong Sell, with a one-sentence verdict and exactly 3 top reasons.`,
+`5. Confidence (0-100): the estimated chance this rating beats simply owning the S&P 500 (SPY) over the next 3 months (Buy: the stock does better than SPY; Sell: it does worse; Hold: it ends within 5% of SPY). Most honest values are 40-65. State this definition.`,
+`6. Price levels to watch, each with a plain-words reason:`,
+`   - Buy ratings: an entry range near support or the 50-day average; an "upside level" (1-3 month target, capped by a realistic 3-month move); a "downside level" (below it the reasoning is likely wrong, about 1.5-2.5 typical daily moves below the entry range). Order: downside < entry low <= entry high < upside.`,
+`   - Hold: a lower price zone where it would look more interesting, plus an upside and a downside level.`,
+`   - Sell ratings: no target. Give a downside level (where it could fall to) and an "avoid above" level it would need to climb back over. Order: downside < today's price < avoid above.`,
+`   - Reward-to-risk in dollars and as a ratio ("about 2 to 1"), from today's price and from the middle of the entry range.`,
+`7. Risks: 3-6 risks rated low / medium / high, plus short aggressive, cautious and neutral views.`,
+`8. 1-3 month outlook: direction (up / down / sideways) and a low-high price range. A typical 3-month move = price x yearly volatility x 0.5; half the range's width must be at least that (15% wider if earnings fall inside the window). Call it an estimate, not a prediction.`,
+`9. Key news: 5-10 dated events from the last 6 months, each marked positive or negative, with 1-2 sentences on why it mattered and a source link.`,
+`10. A short glossary of every finance term you used.`,
+``,
+`FORMAT`,
+`Start with a summary box: rating, confidence, price levels, and the one-sentence verdict.${many ? " End with a one-line-per-stock comparison table." : ""} Then the sections above, with headings. End with: "Personal research, not financial advice."`,
+  ].join("\n") };
 }
 async function api(url, opts) {
   if (DEMO) {
@@ -403,7 +430,8 @@ function drawPrice(d) {
 
 /* ========================================================== PROMPT */
 async function pagePrompt(params) {
-  setHeader("Claude prompt", "Pick stocks, copy the prompt, paste it into Claude Code");
+  setHeader("Claude prompt", DEMO ? "Pick stocks, copy the prompt, paste it into any Claude chat"
+    : "Pick stocks, copy the prompt, paste it into Claude Code");
   const info = await api("/api/info");
   state.watchlist = info.watchlist;
   const pre = params.get("t");
@@ -414,11 +442,23 @@ async function pagePrompt(params) {
       <div class="card-head"><h2>1. Pick stocks</h2><div class="spacer"></div>
         <button class="btn small" id="selAll">Select all</button><button class="btn small" id="selNone">Clear</button></div>
       <div class="pick-grid" id="picks">${info.watchlist.map(t => `<label class="pick ${state.picked.has(t) ? "on" : ""}"><input type="checkbox" value="${t}" ${state.picked.has(t) ? "checked" : ""}><b>${t}</b><span class="tiny muted" id="age-${t}"></span></label>`).join("")}</div>
+      ${DEMO ? `<label class="small" style="display:block;margin-top:12px">Or type other tickers, separated by commas:
+        <input type="text" id="extraTk" placeholder="e.g. TSLA, GOOGL" autocomplete="off" spellcheck="false" value="${esc(state.extraTk || "")}" style="display:block;width:100%;margin-top:6px;padding:8px 10px;border:1px solid var(--line, #ccc);border-radius:8px;font:inherit;text-transform:uppercase"></label>` : ""}
       <div class="card-head" style="margin-top:20px"><h2>2. Copy the prompt</h2></div>
       <textarea class="prompt-box" id="promptBox" readonly></textarea>
       <div class="row" style="margin-top:12px"><button class="btn primary" id="copyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy</button><span class="small muted" id="ageNote"></span></div>
     </div>
-    <div class="card">
+    ${DEMO ? `<div class="card">
+      <h2 style="margin-bottom:10px">3. Paste it into Claude</h2>
+      <ol class="steps">
+        <li>Open <b>claude.ai</b> (or the Claude app) and start a new chat.</li>
+        <li>Make sure <b>web search</b> is turned on, so Claude can look up today's prices and news.</li>
+        <li>Paste the prompt (<b>Ctrl + V</b>, or <b>Cmd + V</b> on a Mac) and press <b>Enter</b>.</li>
+        <li>Claude follows the same research steps as the full dashboard (analysts → bull vs. bear debate → risk check → final rating) and writes the report in the chat.</li>
+      </ol>
+      <p class="small muted">This version needs no setup. The full dashboard also saves the data, builds the PDF and keeps a track record; this prompt gives you the written analysis only, with numbers from Claude's web search, so double-check key figures against the sources it links.</p>
+      <p class="small muted">Personal research, not financial advice.</p>
+    </div>` : `<div class="card">
       <h2 style="margin-bottom:10px">3. Paste it into Claude Code</h2>
       <ol class="steps">
         <li>Open the <b>Claude</b> desktop app and click the <b>Code</b> tab.</li>
@@ -429,27 +469,29 @@ async function pagePrompt(params) {
       </ol>
       <p class="small muted">Tip: you can also just type <b>update reports</b> in Claude Code to re-analyze every stock on your watchlist.</p>
       <p class="small muted">Uses your existing Claude subscription. No API keys or paid services.</p>
-    </div>
+    </div>`}
   </div>`;
   const update = async () => {
-    const tks = [...state.picked].filter(t => info.watchlist.includes(t));
+    const extra = DEMO ? (state.extraTk || "").toUpperCase().split(/[\s,]+/).filter(t => /^[A-Z][A-Z0-9.\-]{0,9}$/.test(t)) : [];
+    const tks = [...new Set([...[...state.picked].filter(t => info.watchlist.includes(t)), ...extra])];
     $("#copyBtn").disabled = !tks.length;
     if (!tks.length) { $("#promptBox").value = "Pick at least one stock."; return; }
     const r = await api(`/api/prompt?tickers=${tks.join(",")}`);
     $("#promptBox").value = r.prompt;
     Object.entries(r.ages_hours).forEach(([t, h]) => { const el = $(`#age-${t}`); if (el) el.textContent = h == null ? "no data" : h < 24 ? "fresh" : `${Math.round(h / 24)}d old`; });
     const old = Object.entries(r.ages_hours).filter(([, h]) => h == null || h > 24).map(([t]) => t);
-    $("#ageNote").textContent = DEMO ? "Demo: in the real dashboard you paste this into Claude Code, which writes a new report + PDF."
+    $("#ageNote").textContent = DEMO ? "Works in any Claude chat with web search on. No setup needed."
       : old.length ? `${old.join(", ")}: data over 1 day old, so Claude will refresh it first.` : "All picked data is fresh (under 1 day old).";
   };
   $("#picks").onchange = e => { const cb = e.target; cb.checked ? state.picked.add(cb.value) : state.picked.delete(cb.value); cb.closest(".pick").classList.toggle("on", cb.checked); update(); };
   $("#selAll").onclick = () => { info.watchlist.forEach(t => state.picked.add(t)); pagePrompt(new URLSearchParams()); };
-  $("#selNone").onclick = () => { state.picked.clear(); pagePrompt(new URLSearchParams()); };
+  $("#selNone").onclick = () => { state.picked.clear(); state.extraTk = ""; pagePrompt(new URLSearchParams()); };
+  if (DEMO) $("#extraTk").oninput = e => { state.extraTk = e.target.value; update(); };
   $("#copyBtn").onclick = async () => {
     const txt = $("#promptBox").value;
     try { await navigator.clipboard.writeText(txt); }
     catch { const b = $("#promptBox"); b.removeAttribute("readonly"); b.select(); document.execCommand("copy"); b.setAttribute("readonly", ""); }
-    toast("Copied! Now paste it into Claude Code.");
+    toast(DEMO ? "Copied! Now paste it into a Claude chat." : "Copied! Now paste it into Claude Code.");
   };
   update();
 }
